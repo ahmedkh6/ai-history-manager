@@ -1,0 +1,14 @@
+# Chrome Extension
+*.zip
+.DS_Store
+Thumbs.db
+
+# Developer environment
+brain/
+tmp/
+*.pen
+implementation_plan*.md
+task*.md
+walkthrough*.md
+node_modules/
+.env

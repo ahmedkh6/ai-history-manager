@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI History Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="lib/lucide.min.js"></script>
+</head>
+<body class="dark-theme">
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i data-lucide="brain-circuit" class="logo-icon"></i>
+                <h1>AI Manager</h1>
+            </div>
+            <div class="status-badge" id="platform-badge">
+                <span class="dot"></span>
+                <span id="detected-platform">Searching...</span>
+            </div>
+            <button id="settings-toggle" class="icon-btn" title="AI Settings">
+                <i data-lucide="settings"></i>
+            </button>
+        </header>
+
+        <!-- AI Settings Panel (Hidden by default) -->
+        <div id="settings-panel" class="settings-panel hidden">
+            <h3>AI Configuration</h3>
+            <div class="input-group">
+                <label>Provider</label>
+                <select id="ai-provider">
+                    <option value="openai">OpenAI (GPT-4o-mini)</option>
+                    <option value="gemini">Google Gemini (Adaptive)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Model ID</label>
+                <input type="text" id="model-id" placeholder="e.g. gemini-2.5-flash">
+            </div>
+            <div class="input-group">
+                <label>API Key</label>
+                <input type="password" id="api-key" placeholder="Enter your key...">
+            </div>
+            <div class="input-group checkbox-group">
+                <input type="checkbox" id="high-fidelity" checked>
+                <label for="high-fidelity">High-Fidelity Mode (Smarter)</label>
+            </div>
+            <button id="save-settings" class="btn primary btn-sm">Save Config</button>
+            <div id="settings-status"></div>
+        </div>
+
+        <section class="context-enhancer">
+            <div class="enhancer-header">
+                <i data-lucide="brain"></i>
+                <span>Add Your Notes (Optional)</span>
+            </div>
+            <textarea id="personal-notes" placeholder="e.g. 'I liked the dark mode idea, but help me focus on the React hooks next.'"></textarea>
+        </section>
+
+        <section class="main-actions">
+            <button id="export-json" class="btn primary">
+                <i data-lucide="download"></i>
+                <span>Export History (JSON)</span>
+            </button>
+            <button id="copy-summary" class="btn secondary">
+                <i data-lucide="copy"></i>
+                <span>Copy Summary Brief</span>
+            </button>
+            <button id="request-ai-summary" class="btn secondary glass-btn">
+                <i data-lucide="sparkles"></i>
+                <span>✨ Request AI Summary</span>
+            </button>
+        </section>
+
+        <div class="divider">
+            <span>Transfer Context</span>
+        </div>
+
+        <section class="transfer-actions">
+            <button id="inject-context" class="btn special" disabled>
+                <i data-lucide="zap"></i>
+                <span>Inject into Chat</span>
+            </button>
+            <p class="hint">Detects chat input and pastes context</p>
+        </section>
+
+        <footer>
+            <div id="status-message">Open an AI chat to begin</div>
+        </footer>
+    </div>
+    <script src="popup.js"></script>
+    <script src="../scripts/ai_service.js"></script>
+</body>
+</html>
